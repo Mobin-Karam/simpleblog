@@ -1,0 +1,100 @@
+import matter from "gray-matter";
+import { cache } from "react";
+
+const OWNER = "Mobin-Karam";
+const REPO = "mobinkaram-content";
+const BRANCH = "main";
+const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
+const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const REVALIDATE_SECONDS = 300;
+
+export type Post = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  slug: string;
+  tags: string[];
+  category: string;
+  readingTime?: number;
+  author: string;
+  locale: "en" | "fa";
+  content: string;
+  cover?: string;
+};
+
+type TreeItem = { path: string; type: "blob" | "tree" };
+
+function headers() {
+  const token = process.env.GITHUB_TOKEN;
+  return {
+    Accept: "application/vnd.github+json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+async function githubFetch(url: string) {
+  const response = await fetch(url, {
+    headers: headers(),
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  if (!response.ok) throw new Error(`Unable to load content (${response.status})`);
+  return response;
+}
+
+function asString(value: unknown, fallback = "") {
+  return typeof value === "string" ? value : fallback;
+}
+
+function toPost(path: string, source: string): Post | null {
+  const parsed = matter(source);
+  const data = parsed.data as Record<string, unknown>;
+  if (data.published !== true) return null;
+  const locale = path.startsWith("posts/fa/") ? "fa" : "en";
+  const fileStem = path.split("/").pop()?.replace(/\.mdx?$/, "") ?? "post";
+  const slug = asString(data.slug, fileStem);
+  return {
+    id: `${locale}--${slug}`,
+    title: asString(data.title, fileStem),
+    description: asString(data.description),
+    date: asString(data.date),
+    slug,
+    tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : [],
+    category: asString(data.category, "Writing"),
+    readingTime: typeof data.readingTime === "number" ? data.readingTime : undefined,
+    author: asString(data.author, "Mobin Karam"),
+    locale,
+    content: parsed.content,
+    cover: asString(data.cover) || undefined,
+  };
+}
+
+export const getAllPosts = cache(async (): Promise<Post[]> => {
+  const tree = (await (await githubFetch(`${API_BASE}/git/trees/${BRANCH}?recursive=1`)).json()) as {
+    tree: TreeItem[];
+  };
+  const paths = tree.tree
+    .filter((item) => item.type === "blob" && /^posts\/(en|fa)\/.*\.mdx?$/.test(item.path))
+    .map((item) => item.path);
+  const posts = await Promise.all(
+    paths.map(async (path) => toPost(path, await (await githubFetch(`${RAW_BASE}/${path}`)).text())),
+  );
+  return posts
+    .filter((post): post is Post => post !== null)
+    .sort((a, b) => b.date.localeCompare(a.date));
+});
+
+export async function getPost(id: string) {
+  return (await getAllPosts()).find((post) => post.id === id);
+}
+
+export function assetUrl(path?: string) {
+  if (!path) return undefined;
+  if (/^https?:\/\//.test(path)) return path;
+  return `${RAW_BASE}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function serializePost(post: Post) {
+  const { content: _content, ...summary } = post;
+  return summary;
+}
