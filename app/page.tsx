@@ -3,7 +3,7 @@ import { LoadMorePosts } from "@/components/load-more-posts";
 import { getAllPosts, serializePost } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Notes on software and projects",
+  title: "Blog",
   description:
     "Latest writing by Mobin Karam on software engineering, products, and projects.",
 };
@@ -13,7 +13,7 @@ export default async function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Mobin Karam — Notes",
+    name: "Blog | Mobin Karam",
     description: "Writing on software, projects, and technology.",
     url: "/",
     blogPost: posts

@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.7,
-      alternates: translation ? { languages: { [post.locale]: `${siteUrl}${postPath(post)}`, [translation.locale]: `${siteUrl}${postPath(translation)}`, "x-default": `${siteUrl}${postPath(defaultPost)}` } } : undefined,
+      alternates: { languages: { [post.locale]: `${siteUrl}${postPath(post)}`, ...(translation ? { [translation.locale]: `${siteUrl}${postPath(translation)}` } : {}), "x-default": `${siteUrl}${postPath(defaultPost)}` } },
     }; }),
   ];
 }

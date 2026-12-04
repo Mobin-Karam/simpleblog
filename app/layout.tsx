@@ -5,14 +5,19 @@ import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mobinkaram.ir";
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const siteTitle = "Mobin Karam | Software Engineer, Full-Stack Developer & Security";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Mobin Karam — Notes", template: "%s | Mobin Karam" },
+  title: { default: siteTitle, template: "%s | Mobin Karam" },
   description: "Writing by Mobin Karam on software, projects, and technology.",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Mobin Karam", title: "Mobin Karam — Notes", description: "Writing on software, projects, and technology." },
-  twitter: { card: "summary_large_image" },
+  authors: [{ name: "Mobin Karam", url: siteUrl }],
+  creator: "Mobin Karam",
+  publisher: "Mobin Karam",
+  alternates: { canonical: "/", types: { "application/rss+xml": `${siteUrl}/rss.xml` } },
+  openGraph: { type: "website", locale: "en_US", url: "/", siteName: "Mobin Karam", title: "Blog | Mobin Karam", description: "Writing on software, projects, and technology." },
+  twitter: { card: "summary_large_image", title: "Blog | Mobin Karam", description: "Writing on software, projects, and technology." },
+  icons: { icon: "/favicon.png", shortcut: "/favicon.png", apple: "/favicon.png" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
