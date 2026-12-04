@@ -47,11 +47,11 @@ export default async function HomePage() {
   };
   return (
     <main className="page-shell">
-      <section className="intro" aria-labelledby="page-title">
+      <section className="intro visually-hidden" aria-labelledby="page-title">
         <p className="eyebrow">MOBIN KARAM · THE JOURNAL</p>
         <h1 id="page-title">Software engineering and product building</h1>
-        <p>Notes on full-stack web development, useful products, and the decisions behind them. Have a project or a technical cofounder idea? <a href="mailto:mohammadmobinkaram@gmail.com">Let’s talk.</a></p>
-        <p lang="fa" dir="rtl">یادداشت‌های مبین کرم درباره مهندسی نرم‌افزار، توسعه وب و ساخت محصول. برای همکاری در پروژه یا گفت‌وگو درباره هم‌بنیان‌گذاری فنی، <a href="mailto:mohammadmobinkaram@gmail.com">در تماس باشید.</a></p>
+        <p>Notes on full-stack web development, useful products, and the decisions behind them. Contact Mobin Karam about projects or technical cofounder ideas.</p>
+        <p lang="fa" dir="rtl">یادداشت‌های مبین کرم درباره مهندسی نرم‌افزار، توسعه وب و ساخت محصول. برای همکاری در پروژه یا گفت‌وگو درباره هم‌بنیان‌گذاری فنی با مبین کرم در تماس باشید.</p>
       </section>
       <section aria-label="Latest articles">
         <div className="section-heading">

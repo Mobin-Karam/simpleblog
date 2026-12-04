@@ -23,5 +23,3 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline
 .site-footer nav { display:flex; flex-wrap:wrap; column-gap:20px; row-gap:8px; }
 .site-footer a:hover { color:var(--accent); }
 .site-footer p { margin:12px 0 0; }
-.intro p[lang="fa"] { margin-top:16px; font-size:1rem; line-height:1.9; }
-.intro a { color:var(--accent); font-weight:700; }
