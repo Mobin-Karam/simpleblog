@@ -32,15 +32,14 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
       <ol className="post-list">
         {posts.map((post, index) => (
           <li className="post-item" key={post.id}>
-            <span className="post-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <article lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>
-              <div className="post-meta"><time dateTime={post.date}>{formatDate(post.date, post.locale)}</time><span>•</span><span>{post.category}</span></div>
-              <h2><Link href={`/posts/${encodeURIComponent(post.id)}`}>{post.title}</Link></h2>
-              <p>{post.description}</p>
-              <Link className="read-link" href={`/posts/${encodeURIComponent(post.id)}`}>
-                {post.locale === "fa" ? "خواندن مقاله" : "Read article"} <span aria-hidden="true">{post.locale === "fa" ? "←" : "→"}</span>
-              </Link>
-            </article>
+            <Link className="post-row" href={`/posts/${encodeURIComponent(post.id)}`}>
+              <span className="post-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <article lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>
+                <div className="post-meta"><time dateTime={post.date}>{formatDate(post.date, post.locale)}</time><span>•</span><span>{post.category}</span></div>
+                <h2>{post.title}</h2>
+                <p>{post.description}</p>
+              </article>
+            </Link>
           </li>
         ))}
       </ol>
