@@ -7,6 +7,7 @@ const BRANCH = "main";
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
 const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const REVALIDATE_SECONDS = 300;
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://mobinkaram.ir").replace(/\/$/, "");
 
 export type Post = {
   id: string;
@@ -14,6 +15,7 @@ export type Post = {
   description: string;
   date: string;
   slug: string;
+  translationKey: string;
   tags: string[];
   category: string;
   readingTime?: number;
@@ -59,6 +61,7 @@ function toPost(path: string, source: string): Post | null {
     description: asString(data.description),
     date: asString(data.date),
     slug,
+    translationKey: asString(data.translationKey, `${locale}-${slug}`),
     tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : [],
     category: asString(data.category, "Writing"),
     readingTime: typeof data.readingTime === "number" ? data.readingTime : undefined,
@@ -86,6 +89,14 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
 
 export async function getPost(id: string) {
   return (await getAllPosts()).find((post) => post.id === id);
+}
+
+export function postPath(post: Pick<Post, "id">) {
+  return `/posts/${encodeURIComponent(post.id)}`;
+}
+
+export function absoluteUrl(path: string) {
+  return path.startsWith("http") ? path : `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export function assetUrl(path?: string) {
