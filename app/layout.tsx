@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
+import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mobinkaram.ir";
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,5 +22,5 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const personLd = { "@context": "https://schema.org", "@type": "Person", name: "Mobin Karam", url: siteUrl, jobTitle: "Software Engineer", sameAs: ["https://github.com/Mobin-Karam", "https://www.linkedin.com/in/mobin-karam/"] };
-  return <html lang="en"><body><header className="site-header"><a href="/" className="brand" aria-label="Mobin Karam home">MK<span>.</span></a><p>Notes on building useful things.</p></header>{children}<footer>© {new Date().getFullYear()} Mobin Karam</footer><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} /></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><header className="site-header"><a href="/" className="brand" aria-label="Mobin Karam home">MK<span>.</span></a><p>Notes on building useful things.</p><ThemeToggle /></header>{children}<footer>© {new Date().getFullYear()} Mobin Karam</footer><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />{gaMeasurementId && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} strategy="afterInteractive" /><Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaMeasurementId}');`}</Script></>}</body></html>;
 }

@@ -88,7 +88,13 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
 });
 
 export async function getPost(id: string) {
-  return (await getAllPosts()).find((post) => post.id === id);
+  let decodedId = id;
+  try {
+    decodedId = decodeURIComponent(id);
+  } catch {
+    // A malformed URL can never identify a post; preserve it for a clean not-found response.
+  }
+  return (await getAllPosts()).find((post) => post.id === decodedId);
 }
 
 export function postPath(post: Pick<Post, "id">) {
