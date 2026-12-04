@@ -20,3 +20,6 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline
 @media (max-width:600px) { .site-header, footer, .page-shell, .article-shell { width:min(100% - 32px, 960px); }.site-header { min-height:62px; }.site-header p { display:none; }.page-shell { padding-top:38px; }.intro { margin-bottom:58px; }.post-row { grid-template-columns:28px minmax(0,1fr); gap:8px; padding:10px 0; }.post-number { font-size:.65rem; }.article-shell { padding-top:35px; }.back-link { margin-bottom:44px; }.prose { font-size:1rem; } }
 @media (max-width:800px) { .article-layout { display:block; }.article-toc { display:none; }.article-header h1 { font-size:clamp(1.9rem,9vw,2.8rem); } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+.site-footer nav { display:flex; flex-wrap:wrap; column-gap:20px; row-gap:8px; }
+.site-footer a:hover { color:var(--accent); }
+.site-footer p { margin:12px 0 0; }
