@@ -2,10 +2,29 @@ import type { Metadata } from "next";
 import { LoadMorePosts } from "@/components/load-more-posts";
 import { getAllPosts, serializePost } from "@/lib/posts";
 
+const homeDescription = "Mobin Karam writes about full-stack web development and building useful products. Explore the work and connect about projects or technical cofounder ideas.";
+
 export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Latest writing by Mobin Karam on software engineering, products, and projects.",
+  title: "Software Engineering & Product Building",
+  description: homeDescription,
+  keywords: [
+    "Mobin Karam",
+    "software engineer",
+    "full-stack developer",
+    "Next.js developer",
+    "React developer",
+    "web application development",
+    "product development",
+    "technical cofounder",
+    "مبین کرم",
+    "مهندس نرم‌افزار",
+    "توسعه‌دهنده فول‌استک",
+    "طراحی و توسعه وب",
+    "توسعه محصول",
+    "هم‌بنیان‌گذار فنی",
+  ],
+  openGraph: { type: "website", locale: "en_US", url: "/", siteName: "Mobin Karam", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription },
+  twitter: { card: "summary_large_image", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription },
 };
 
 export default async function HomePage() {
@@ -14,7 +33,7 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: "Blog | Mobin Karam",
-    description: "Writing on software, projects, and technology.",
+    description: "Writing about software engineering, full-stack web development, and product building.",
     url: "/",
     blogPost: posts
       .slice(0, 10)
@@ -28,17 +47,11 @@ export default async function HomePage() {
   };
   return (
     <main className="page-shell">
-      <section className="intro visually-hidden" aria-labelledby="page-title">
-        <p className="eyebrow">THE JOURNAL</p>
-        <h1 id="page-title">
-          Ideas, systems,
-          <br />
-          and the work between.
-        </h1>
-        <p>
-          A growing collection of practical notes on software, products, and the
-          process of making them.
-        </p>
+      <section className="intro" aria-labelledby="page-title">
+        <p className="eyebrow">MOBIN KARAM · THE JOURNAL</p>
+        <h1 id="page-title">Software engineering and product building</h1>
+        <p>Notes on full-stack web development, useful products, and the decisions behind them. Have a project or a technical cofounder idea? <a href="mailto:mohammadmobinkaram@gmail.com">Let’s talk.</a></p>
+        <p lang="fa" dir="rtl">یادداشت‌های مبین کرم درباره مهندسی نرم‌افزار، توسعه وب و ساخت محصول. برای همکاری در پروژه یا گفت‌وگو درباره هم‌بنیان‌گذاری فنی، <a href="mailto:mohammadmobinkaram@gmail.com">در تماس باشید.</a></p>
       </section>
       <section aria-label="Latest articles">
         <div className="section-heading">
