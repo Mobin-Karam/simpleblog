@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Post } from "@/lib/posts";
+import { postPath, type Post } from "@/lib/posts";
 
 type Summary = Omit<Post, "content">;
 
@@ -32,7 +32,7 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
       <ol className="post-list">
         {posts.map((post, index) => (
           <li className="post-item" key={post.id}>
-            <Link className="post-row" href={`/posts/${encodeURIComponent(post.id)}`}>
+            <Link className="post-row" href={postPath(post)}>
               <span className="post-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <article lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>
                 <div className="post-meta"><time dateTime={post.date}>{formatDate(post.date, post.locale)}</time><span>•</span><span>{post.category}</span></div>

@@ -1,5 +1,6 @@
 import matter from "gray-matter";
 import { cache } from "react";
+import type { Route } from "next";
 
 const OWNER = "Mobin-Karam";
 const REPO = "mobinkaram-content";
@@ -97,8 +98,23 @@ export async function getPost(id: string) {
   return (await getAllPosts()).find((post) => post.id === decodedId);
 }
 
-export function postPath(post: Pick<Post, "id">) {
-  return `/posts/${encodeURIComponent(post.id)}`;
+export function postRouteParts(post: Pick<Post, "date" | "locale" | "slug" | "title">) {
+  const date = new Date(`${post.date}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== post.date) {
+    throw new Error(`Invalid post date: ${post.date}`);
+  }
+  const dateParts = post.locale === "fa"
+    ? new Intl.DateTimeFormat("en-u-ca-persian-nu-latn", { calendar: "persian", timeZone: "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date)
+    : new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const part = (type: "year" | "month" | "day") => dateParts.find((item) => item.type === type)?.value ?? "";
+  const slugSource = post.locale === "fa" && !/[\u0600-\u06ff]/.test(post.slug) ? post.title : post.slug;
+  const slug = slugSource.normalize("NFKC").replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, "-").trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-");
+  return { locale: post.locale, year: part("year"), month: part("month").padStart(2, "0"), day: part("day").padStart(2, "0"), slug };
+}
+
+export function postPath(post: Pick<Post, "date" | "locale" | "slug" | "title">): Route {
+  const { locale, year, month, day, slug } = postRouteParts(post);
+  return `/${locale}/blog/${year}/${month}/${day}/${encodeURIComponent(slug)}` as Route;
 }
 
 export function absoluteUrl(path: string) {

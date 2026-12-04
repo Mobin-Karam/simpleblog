@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LoadMorePosts } from "@/components/load-more-posts";
-import { getAllPosts, serializePost } from "@/lib/posts";
+import { getAllPosts, postPath, serializePost } from "@/lib/posts";
 
 const homeDescription = "Mobin Karam writes about full-stack web development and building useful products. Explore the work and connect about projects or technical cofounder ideas.";
 
@@ -42,7 +42,7 @@ export default async function HomePage() {
         headline: post.title,
         datePublished: post.date,
         description: post.description,
-        url: `/posts/${post.id}`,
+        url: postPath(post),
       })),
   };
   return (
