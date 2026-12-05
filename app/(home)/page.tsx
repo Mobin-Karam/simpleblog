@@ -34,7 +34,7 @@ export default async function HomePage() {
     "@type": "Blog",
     name: "Blog | Mobin Karam",
     description: "Writing about software engineering, full-stack web development, and product building.",
-    url: "/",
+    url: absoluteUrl("/"),
     author: { "@type": "Person", name: "Mobin Karam", alternateName: "مبین کرم", url: absoluteUrl("/"), image: absoluteUrl("/mobinkaram.jpeg") },
     blogPost: posts
       .slice(0, 10)
@@ -43,7 +43,7 @@ export default async function HomePage() {
         headline: post.title,
         datePublished: post.publishedAt ?? post.date,
         description: post.description,
-        url: postPath(post),
+        url: absoluteUrl(postPath(post)),
       })),
   };
   return (

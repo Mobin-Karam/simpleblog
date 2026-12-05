@@ -1,6 +1,9 @@
 import matter from "gray-matter";
 import { cache } from "react";
 import type { Route } from "next";
+import { siteUrl } from "@/lib/site-url";
+
+export { siteUrl } from "@/lib/site-url";
 
 const OWNER = "Mobin-Karam";
 const REPO = "mobinkaram-content";
@@ -8,7 +11,6 @@ const BRANCH = "main";
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
 const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const REVALIDATE_SECONDS = 300;
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://mobinkaram.ir").replace(/\/$/, "");
 
 export type Post = {
   id: string;
