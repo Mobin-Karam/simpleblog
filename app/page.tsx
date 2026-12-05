@@ -41,7 +41,7 @@ export default async function HomePage() {
       .map((post) => ({
         "@type": "BlogPosting",
         headline: post.title,
-        datePublished: post.date,
+        datePublished: post.publishedAt ?? post.date,
         description: post.description,
         url: postPath(post),
       })),

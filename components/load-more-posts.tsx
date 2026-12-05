@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { categoryLabel, postPath, type Post } from "@/lib/posts";
+import { categoryLabel, comparePosts, postPath, type Post } from "@/lib/posts";
 
 type Summary = Omit<Post, "content">;
 
@@ -10,7 +10,7 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
   const [posts, setPosts] = useState(initialPosts);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const orderedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const orderedPosts = [...posts].sort(comparePosts);
   const canLoadMore = posts.length < total;
 
   async function loadMore() {
@@ -33,7 +33,7 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
       <ol className="post-timeline" aria-label="Articles, newest first">
         {orderedPosts.map((post) => (
           <li className="timeline-entry" key={post.id}>
-            <time className="timeline-date" dateTime={post.date} lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>{formatDate(post.date, post.locale)}</time>
+            <time className="timeline-date" dateTime={post.publishedAt ?? post.date} lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>{formatDate(post.date, post.locale)}{post.publishedAt && <span className="timeline-time">{formatTime(post.publishedAt, post.locale)}</span>}</time>
             <span className="timeline-marker" aria-hidden="true" />
             <Link className="timeline-story" href={postPath(post)}>
               <article lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>
@@ -53,4 +53,8 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
 
 function formatDate(date: string, locale: Post["locale"]) {
   return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en", { dateStyle: "medium" }).format(new Date(`${date}T12:00:00Z`));
+}
+
+function formatTime(publishedAt: string, locale: Post["locale"]) {
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Tehran" }).format(new Date(publishedAt));
 }

@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const defaultPost = posts.find((candidate) => candidate.translationKey === post.translationKey && candidate.locale === "en") ?? post;
       return {
       url: `${siteUrl}${postPath(post)}`,
-      lastModified: new Date(post.date),
+      lastModified: new Date(post.publishedAt ?? post.date),
       changeFrequency: "monthly" as const,
       priority: 0.7,
       alternates: { languages: { [post.locale]: `${siteUrl}${postPath(post)}`, ...(translation ? { [translation.locale]: `${siteUrl}${postPath(translation)}` } : {}), "x-default": `${siteUrl}${postPath(defaultPost)}` } },

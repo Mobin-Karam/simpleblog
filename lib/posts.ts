@@ -15,6 +15,7 @@ export type Post = {
   title: string;
   description: string;
   date: string;
+  publishedAt?: string;
   slug: string;
   translationKey: string;
   tags: string[];
@@ -61,6 +62,7 @@ function toPost(path: string, source: string): Post | null {
     title: asString(data.title, fileStem),
     description: asString(data.description),
     date: asString(data.date),
+    publishedAt: validPublishedAt(data.publishedAt, asString(data.date)),
     slug,
     translationKey: asString(data.translationKey, `${locale}-${slug}`),
     tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : [],
@@ -85,8 +87,20 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
   );
   return posts
     .filter((post): post is Post => post !== null)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort(comparePosts);
 });
+
+function validPublishedAt(value: unknown, date: string) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(value) || value.slice(0, 10) !== date || Number.isNaN(Date.parse(value))) return undefined;
+  return value;
+}
+
+export function comparePosts(a: Pick<Post, "id" | "date" | "publishedAt">, b: Pick<Post, "id" | "date" | "publishedAt">) {
+  const byDate = b.date.localeCompare(a.date);
+  if (byDate) return byDate;
+  const byTime = (b.publishedAt ? Date.parse(b.publishedAt) : -Infinity) - (a.publishedAt ? Date.parse(a.publishedAt) : -Infinity);
+  return byTime || a.id.localeCompare(b.id);
+}
 
 export async function getPost(id: string) {
   let decodedId = id;
