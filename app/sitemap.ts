@@ -3,7 +3,7 @@ import { getAllPosts, postPath, siteUrl } from "@/lib/posts";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts();
   return [
-    { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1, images: [siteUrl + "/mobinkaram.jpeg"] },
     ...posts.map((post) => {
       const translation = posts.find((candidate) => candidate.translationKey === post.translationKey && candidate.locale !== post.locale);
       const defaultPost = posts.find((candidate) => candidate.translationKey === post.translationKey && candidate.locale === "en") ?? post;

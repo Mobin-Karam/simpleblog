@@ -131,3 +131,16 @@ export function serializePost(post: Post) {
   const { content: _content, ...summary } = post;
   return summary;
 }
+
+const categoryNames: Record<string, { en: string; fa: string }> = {
+  architecture: { en: "Architecture", fa: "معماری نرم‌افزار" },
+  "web-development": { en: "Web development", fa: "توسعه وب" },
+  devops: { en: "DevOps", fa: "دواپس" },
+  islam: { en: "Islam", fa: "اسلام" },
+  moshaver: { en: "Moshaver", fa: "مشاور" },
+  projects: { en: "Projects", fa: "پروژه‌ها" },
+};
+
+export function categoryLabel(category: string, locale: Post["locale"]) {
+  return categoryNames[category]?.[locale] ?? category.replaceAll("-", " ");
+}

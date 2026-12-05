@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { postPath, type Post } from "@/lib/posts";
+import { categoryLabel, postPath, type Post } from "@/lib/posts";
 
 type Summary = Omit<Post, "content">;
 
@@ -10,6 +10,7 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
   const [posts, setPosts] = useState(initialPosts);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const orderedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
   const canLoadMore = posts.length < total;
 
   async function loadMore() {
@@ -29,13 +30,14 @@ export function LoadMorePosts({ initialPosts, total }: { initialPosts: Summary[]
 
   return (
     <>
-      <ol className="post-list">
-        {posts.map((post, index) => (
-          <li className="post-item" key={post.id}>
-            <Link className="post-row" href={postPath(post)}>
-              <span className="post-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+      <ol className="post-timeline" aria-label="Articles, newest first">
+        {orderedPosts.map((post) => (
+          <li className="timeline-entry" key={post.id}>
+            <time className="timeline-date" dateTime={post.date} lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>{formatDate(post.date, post.locale)}</time>
+            <span className="timeline-marker" aria-hidden="true" />
+            <Link className="timeline-story" href={postPath(post)}>
               <article lang={post.locale === "fa" ? "fa-IR" : "en"} dir={post.locale === "fa" ? "rtl" : "ltr"}>
-                <div className="post-meta"><time dateTime={post.date}>{formatDate(post.date, post.locale)}</time><span>•</span><span>{post.category}</span></div>
+                <div className="timeline-meta"><span>{categoryLabel(post.category, post.locale)}</span>{post.readingTime && <span>{post.locale === "fa" ? post.readingTime + " دقیقه" : post.readingTime + " min"}</span>}</div>
                 <h2>{post.title}</h2>
                 <p>{post.description}</p>
               </article>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LoadMorePosts } from "@/components/load-more-posts";
-import { getAllPosts, postPath, serializePost } from "@/lib/posts";
+import { absoluteUrl, getAllPosts, postPath, serializePost } from "@/lib/posts";
 
 const homeDescription = "Mobin Karam writes about full-stack web development and building useful products. Explore the work and connect about projects or technical cofounder ideas.";
 
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     "توسعه محصول",
     "هم‌بنیان‌گذار فنی",
   ],
-  openGraph: { type: "website", locale: "en_US", url: "/", siteName: "Mobin Karam", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription },
-  twitter: { card: "summary_large_image", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription },
+  openGraph: { type: "website", locale: "en_US", url: "/", siteName: "Mobin Karam", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription, images: [{ url: "/mobinkaram.jpeg", width: 400, height: 400, alt: "Mobin Karam (مبین کرم)" }] },
+  twitter: { card: "summary", title: "Software Engineering & Product Building | Mobin Karam", description: homeDescription, images: ["/mobinkaram.jpeg"] },
 };
 
 export default async function HomePage() {
@@ -35,6 +35,7 @@ export default async function HomePage() {
     name: "Blog | Mobin Karam",
     description: "Writing about software engineering, full-stack web development, and product building.",
     url: "/",
+    author: { "@type": "Person", name: "Mobin Karam", alternateName: "مبین کرم", url: absoluteUrl("/"), image: absoluteUrl("/mobinkaram.jpeg") },
     blogPost: posts
       .slice(0, 10)
       .map((post) => ({
@@ -50,8 +51,8 @@ export default async function HomePage() {
       <section className="intro visually-hidden" aria-labelledby="page-title">
         <p className="eyebrow">MOBIN KARAM · THE JOURNAL</p>
         <h1 id="page-title">Software engineering and product building</h1>
-        <p>Notes on full-stack web development, useful products, and the decisions behind them. Contact Mobin Karam about projects or technical cofounder ideas.</p>
-        <p lang="fa" dir="rtl">یادداشت‌های مبین کرم درباره مهندسی نرم‌افزار، توسعه وب و ساخت محصول. برای همکاری در پروژه یا گفت‌وگو درباره هم‌بنیان‌گذاری فنی با مبین کرم در تماس باشید.</p>
+        <p>Notes from building web products, working through real constraints, and learning in public.</p>
+        <p lang="fa" dir="rtl">یادداشت‌های مبین کرم درباره توسعه وب، ساخت محصول و تصمیم‌هایی که پشت هر پروژه گرفته می‌شود.</p>
       </section>
       <section aria-label="Latest articles">
         <div className="section-heading">
